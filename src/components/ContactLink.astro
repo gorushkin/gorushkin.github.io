@@ -7,6 +7,7 @@ interface Props {
   type: ContactType;
   class?: string;
   label?: string;
+  showValueOnPrint?: boolean;
   "aria-label"?: string;
   title?: string;
 }
@@ -17,8 +18,16 @@ const contactLinks: Record<ContactType, string> = {
   github: info.contacts.github,
 };
 
-const { type, label } = Astro.props;
+const contactValues: Record<ContactType, string> = {
+  email: `${info.contacts.emailUser}@${info.contacts.emailDomain}`,
+  telegram: info.contacts.telegram,
+  github: info.contacts.github.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+};
+
+const { type, label, showValueOnPrint = false } = Astro.props;
 const hasDefaultSlot = Astro.slots.has("default");
+const screenText = label ?? type;
+const printText = contactValues[type];
 ---
 
 <a
@@ -27,5 +36,16 @@ const hasDefaultSlot = Astro.slots.has("default");
   aria-label={Astro.props["aria-label"]}
   title={Astro.props.title}
 >
-  {hasDefaultSlot ? <slot /> : label ?? type}
+  {
+    hasDefaultSlot ? (
+      <slot />
+    ) : showValueOnPrint ? (
+      <>
+        <span class="print:hidden">{screenText}</span>
+        <span class="hidden print:inline">{printText}</span>
+      </>
+    ) : (
+      screenText
+    )
+  }
 </a>

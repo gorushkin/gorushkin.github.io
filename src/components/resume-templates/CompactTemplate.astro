@@ -24,9 +24,21 @@ const { about } = getSplitAboutSections(4);
     </div>
     <address class="not-italic text-sm leading-6 text-zinc-700 md:text-right">
       <div>{info.location} • {info.workFormat}</div>
-      <ContactLink type="email" class="block text-sky-800 underline-offset-4 hover:underline" />
-      <ContactLink type="telegram" class="block text-sky-800 underline-offset-4 hover:underline" />
-      <ContactLink type="github" class="block text-sky-800 underline-offset-4 hover:underline" />
+      <ContactLink
+        type="email"
+        showValueOnPrint
+        class="block text-sky-800 underline-offset-4 hover:underline"
+      />
+      <ContactLink
+        type="telegram"
+        showValueOnPrint
+        class="block text-sky-800 underline-offset-4 hover:underline"
+      />
+      <ContactLink
+        type="github"
+        showValueOnPrint
+        class="block text-sky-800 underline-offset-4 hover:underline"
+      />
     </address>
   </header>
 
@@ -75,20 +87,24 @@ const { about } = getSplitAboutSections(4);
           {resumeSections.education.title}
         </h2>
         <div class="mt-3 space-y-3 text-sm leading-6 text-zinc-700">
-          {resumeSections.education.items.map((item) => (
-            <div>
-              <p class="font-bold text-zinc-950">{item.institution}</p>
-              <p>{item.degree}</p>
-              <p class="text-zinc-500">{item.period}</p>
-            </div>
-          ))}
+          {
+            resumeSections.education.items.map((item) => (
+              <div>
+                <p class="font-bold text-zinc-950">{item.institution}</p>
+                <p>{item.degree}</p>
+                <p class="text-zinc-500">{item.period}</p>
+              </div>
+            ))
+          }
           <div>
             <p class="font-bold text-zinc-950">Курсы</p>
-            {resumeSections.education.courses.map((course) => (
-              <p>
-                {course.title}, {course.provider}, {course.period}
-              </p>
-            ))}
+            {
+              resumeSections.education.courses.map((course) => (
+                <p>
+                  {course.title}, {course.provider}, {course.period}
+                </p>
+              ))
+            }
           </div>
         </div>
       </section>
