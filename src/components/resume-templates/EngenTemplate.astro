@@ -25,9 +25,21 @@ const { about, focus } = getSplitAboutSections(3);
         class="text-sm not-italic leading-relaxed text-zinc-700 sm:text-right print:text-[9pt] print:leading-snug"
       >
         <span class="block">{info.location} • {info.workFormat}</span>
-        <ContactLink type="email" class="block whitespace-nowrap underline-offset-4 hover:underline" />
-        <ContactLink type="telegram" class="block whitespace-nowrap underline-offset-4 hover:underline" />
-        <ContactLink type="github" class="block whitespace-nowrap underline-offset-4 hover:underline" />
+        <ContactLink
+          type="email"
+          showValueOnPrint
+          class="block whitespace-nowrap underline-offset-4 hover:underline"
+        />
+        <ContactLink
+          type="telegram"
+          showValueOnPrint
+          class="block whitespace-nowrap underline-offset-4 hover:underline"
+        />
+        <ContactLink
+          type="github"
+          showValueOnPrint
+          class="block whitespace-nowrap underline-offset-4 hover:underline"
+        />
       </address>
     </header>
 
@@ -60,21 +72,27 @@ const { about, focus } = getSplitAboutSections(3);
         <div
           class="space-y-3 text-sm leading-6 text-zinc-800 sm:col-start-2 print:space-y-2 print:text-[10pt] print:leading-snug"
         >
-          {resumeSections.education.items.map((item) => (
-            <section>
-              <p class="font-bold">{item.institution}</p>
-              <p>{item.degree}</p>
-              <p class="text-zinc-700">{item.period}</p>
-            </section>
-          ))}
+          {
+            resumeSections.education.items.map((item) => (
+              <section>
+                <p class="font-bold">{item.institution}</p>
+                <p>{item.degree}</p>
+                <p class="text-zinc-700">{item.period}</p>
+              </section>
+            ))
+          }
           <section>
             <p class="font-bold">Курсы</p>
-            <ul class="mt-1 list-disc space-y-1 pl-5 print:space-y-0.5 print:pl-4">
-              {resumeSections.education.courses.map((course) => (
-                <li class="pl-1">
-                  {course.title}, {course.provider}, {course.period}
-                </li>
-              ))}
+            <ul
+              class="mt-1 list-disc space-y-1 pl-5 print:space-y-0.5 print:pl-4"
+            >
+              {
+                resumeSections.education.courses.map((course) => (
+                  <li class="pl-1">
+                    {course.title}, {course.provider}, {course.period}
+                  </li>
+                ))
+              }
             </ul>
           </section>
         </div>

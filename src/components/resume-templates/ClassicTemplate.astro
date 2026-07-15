@@ -3,18 +3,28 @@ import ContactLink from "../ContactLink.astro";
 import { info, resumeSections } from "../resumeData";
 ---
 
-<main class="mx-auto min-h-screen w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 print:max-w-none print:px-0 print:py-0">
-  <article class="overflow-hidden bg-white shadow-sm ring-1 ring-zinc-200 print:shadow-none print:ring-0">
-    <header class="border-b border-zinc-200 bg-zinc-950 px-6 py-8 text-white sm:px-10 lg:px-12 print:bg-white print:px-0 print:py-0 print:text-zinc-950">
+<main
+  class="mx-auto min-h-screen w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 print:max-w-none print:px-0 print:py-0"
+>
+  <article
+    class="overflow-hidden bg-white shadow-sm ring-1 ring-zinc-200 print:shadow-none print:ring-0"
+  >
+    <header
+      class="border-b border-zinc-200 bg-zinc-950 px-6 py-8 text-white sm:px-10 lg:px-12 print:bg-white print:px-0 print:py-0 print:text-zinc-950"
+    >
       <div>
         <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300 print:text-zinc-600">
+          <p
+            class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300 print:text-zinc-600"
+          >
             {info.title}
           </p>
           <h1 class="mt-3 text-4xl font-bold leading-tight sm:text-5xl">
             {info.name}
           </h1>
-          <p class="mt-4 max-w-3xl text-base leading-7 text-zinc-200 print:text-zinc-700">
+          <p
+            class="mt-4 max-w-3xl text-base leading-7 text-zinc-200 print:text-zinc-700"
+          >
             {info.description}
           </p>
           <address
@@ -22,60 +32,88 @@ import { info, resumeSections } from "../resumeData";
           >
             <span>{info.location} • {info.workFormat}</span>
             <span aria-hidden="true">|</span>
-            <ContactLink type="email" class="underline-offset-4 hover:underline" />
+            <ContactLink
+              type="email"
+              showValueOnPrint
+              class="underline-offset-4 hover:underline"
+            />
             <span aria-hidden="true">|</span>
-            <ContactLink type="telegram" class="underline-offset-4 hover:underline" />
+            <ContactLink
+              type="telegram"
+              showValueOnPrint
+              class="underline-offset-4 hover:underline"
+            />
             <span aria-hidden="true">|</span>
-            <ContactLink type="github" class="underline-offset-4 hover:underline" />
+            <ContactLink
+              type="github"
+              showValueOnPrint
+              class="underline-offset-4 hover:underline"
+            />
           </address>
         </div>
       </div>
     </header>
 
-    <div class="grid gap-10 px-6 py-8 sm:px-10 lg:grid-cols-[280px_1fr] lg:px-12 lg:py-10 print:grid-cols-[240px_1fr] print:px-0 print:py-6">
+    <div
+      class="grid gap-10 px-6 py-8 sm:px-10 lg:grid-cols-[280px_1fr] lg:px-12 lg:py-10 print:grid-cols-[240px_1fr] print:px-0 print:py-6"
+    >
       <aside class="space-y-8">
         <section>
-          <h2 class="border-b border-zinc-300 pb-2 text-sm font-bold uppercase tracking-[0.16em] text-zinc-500">
+          <h2
+            class="border-b border-zinc-300 pb-2 text-sm font-bold uppercase tracking-[0.16em] text-zinc-500"
+          >
             {resumeSections.technologies.title}
           </h2>
           <div class="mt-5 space-y-5">
-            {resumeSections.technologies.groups.map(([title, skills]) => (
-              <div>
-                <h3 class="text-sm font-semibold text-zinc-950">{title}</h3>
-                <div class="mt-2 flex flex-wrap gap-2">
-                  {skills.map((skill) => (
-                    <span class="rounded border border-zinc-300 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 print:bg-white">
-                      {skill}
-                    </span>
-                  ))}
+            {
+              resumeSections.technologies.groups.map(([title, skills]) => (
+                <div>
+                  <h3 class="text-sm font-semibold text-zinc-950">{title}</h3>
+                  <div class="mt-2 flex flex-wrap gap-2">
+                    {skills.map((skill) => (
+                      <span class="rounded border border-zinc-300 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 print:bg-white">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            }
           </div>
         </section>
 
         <section>
-          <h2 class="border-b border-zinc-300 pb-2 text-sm font-bold uppercase tracking-[0.16em] text-zinc-500">
+          <h2
+            class="border-b border-zinc-300 pb-2 text-sm font-bold uppercase tracking-[0.16em] text-zinc-500"
+          >
             {resumeSections.education.title}
           </h2>
           <div class="mt-5 space-y-5 text-sm leading-6 text-zinc-700">
-            {resumeSections.education.items.map((item) => (
-              <div>
-                <h3 class="font-semibold text-zinc-950">{item.institution}</h3>
-                <p>{item.degree}</p>
-                <p class="text-zinc-500">{item.period}</p>
-              </div>
-            ))}
+            {
+              resumeSections.education.items.map((item) => (
+                <div>
+                  <h3 class="font-semibold text-zinc-950">
+                    {item.institution}
+                  </h3>
+                  <p>{item.degree}</p>
+                  <p class="text-zinc-500">{item.period}</p>
+                </div>
+              ))
+            }
             <div>
               <h3 class="font-semibold text-zinc-950">Курсы</h3>
               <div class="mt-2 space-y-2">
-                {resumeSections.education.courses.map((course) => (
-                  <p>
-                    <span class="font-medium text-zinc-900">{course.title}</span>
-                    <br />
-                    {course.provider}, {course.period}
-                  </p>
-                ))}
+                {
+                  resumeSections.education.courses.map((course) => (
+                    <p>
+                      <span class="font-medium text-zinc-900">
+                        {course.title}
+                      </span>
+                      <br />
+                      {course.provider}, {course.period}
+                    </p>
+                  ))
+                }
               </div>
             </div>
           </div>
@@ -84,40 +122,56 @@ import { info, resumeSections } from "../resumeData";
 
       <div class="space-y-10">
         <section>
-          <h2 class="border-b border-zinc-300 pb-2 text-sm font-bold uppercase tracking-[0.16em] text-zinc-500">
+          <h2
+            class="border-b border-zinc-300 pb-2 text-sm font-bold uppercase tracking-[0.16em] text-zinc-500"
+          >
             {resumeSections.about.title}
           </h2>
           <div class="mt-5 space-y-4 text-[15px] leading-7 text-zinc-700">
-            {resumeSections.about.paragraphs.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
+            {
+              resumeSections.about.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))
+            }
           </div>
         </section>
 
         <section>
-          <h2 class="border-b border-zinc-300 pb-2 text-sm font-bold uppercase tracking-[0.16em] text-zinc-500">
+          <h2
+            class="border-b border-zinc-300 pb-2 text-sm font-bold uppercase tracking-[0.16em] text-zinc-500"
+          >
             {resumeSections.experience.title}
           </h2>
           <div class="mt-6 space-y-9">
-            {resumeSections.experience.jobs.map((job) => (
-              <section class="grid gap-3 border-l-2 border-zinc-200 pl-5">
-                <div class="grid gap-1 sm:grid-cols-[1fr_auto] sm:items-start">
-                  <div>
-                    <h3 class="text-xl font-bold text-zinc-950">{job.company}</h3>
-                    <p class="mt-1 text-sm font-semibold text-emerald-700">{job.position}</p>
+            {
+              resumeSections.experience.jobs.map((job) => (
+                <section class="grid gap-3 border-l-2 border-zinc-200 pl-5">
+                  <div class="grid gap-1 sm:grid-cols-[1fr_auto] sm:items-start">
+                    <div>
+                      <h3 class="text-xl font-bold text-zinc-950">
+                        {job.company}
+                      </h3>
+                      <p class="mt-1 text-sm font-semibold text-emerald-700">
+                        {job.position}
+                      </p>
+                    </div>
+                    <p class="text-sm font-medium text-zinc-500 sm:text-right">
+                      {job.period}
+                    </p>
                   </div>
-                  <p class="text-sm font-medium text-zinc-500 sm:text-right">{job.period}</p>
-                </div>
-                <p class="text-[15px] font-medium leading-7 text-zinc-800">{job.summary}</p>
-                <ul class="space-y-2 text-[15px] leading-7 text-zinc-700">
-                  {job.details.map((detail) => (
-                    <li class="relative pl-5 before:absolute before:left-0 before:top-[0.72em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-emerald-600">
-                      {detail}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+                  <p class="text-[15px] font-medium leading-7 text-zinc-800">
+                    {job.summary}
+                  </p>
+                  <ul class="space-y-2 text-[15px] leading-7 text-zinc-700">
+                    {job.details.map((detail) => (
+                      <li class="relative pl-5 before:absolute before:left-0 before:top-[0.72em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-emerald-600">
+                        {detail}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))
+            }
           </div>
         </section>
       </div>

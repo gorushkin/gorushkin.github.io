@@ -8,7 +8,6 @@ const initials = info.titleName
   .join("")
   .slice(0, 2)
   .toUpperCase();
-
 ---
 
 <main
@@ -40,16 +39,19 @@ const initials = info.titleName
         <span aria-hidden="true">|</span>
         <ContactLink
           type="email"
+          showValueOnPrint
           class="font-bold text-slate-950 transition hover:text-slate-400"
         />
         <span aria-hidden="true">|</span>
         <ContactLink
           type="telegram"
+          showValueOnPrint
           class="font-bold text-slate-950 transition hover:text-slate-400"
         />
         <span aria-hidden="true">|</span>
         <ContactLink
           type="github"
+          showValueOnPrint
           class="font-bold text-slate-950 transition hover:text-slate-400"
         />
       </address>
