@@ -74,13 +74,16 @@ export const primarySkills = [
   "React Testing Library",
 ];
 
-export const documentTitle = `${info.titleName} — ${info.title}`;
+export const documentTitle = `${info.titleName} - ${info.title}`;
 
 export const compactSkillGroups: SkillGroup[] = [
   ["Frontend", [...info.skills.core, ...info.skills.ui]],
   ["Архитектура", info.skills.architecture],
   ["Backend", info.skills.backend],
-  ["Тестирование и инструменты", [...info.skills.testing, ...info.skills.tooling]],
+  [
+    "Тестирование и инструменты",
+    [...info.skills.testing, ...info.skills.tooling],
+  ],
   ["Интеграции", info.skills.integrations],
 ];
 
