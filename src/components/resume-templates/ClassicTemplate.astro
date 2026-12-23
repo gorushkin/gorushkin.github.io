@@ -1,5 +1,6 @@
 ---
 import ContactLink from "../ContactLink.astro";
+import ExperienceProjects from "../ExperienceProjects.astro";
 import { info, resumeSections } from "../resumeData";
 ---
 
@@ -162,13 +163,16 @@ import { info, resumeSections } from "../resumeData";
                   <p class="text-[15px] font-medium leading-7 text-zinc-800">
                     {job.summary}
                   </p>
-                  <ul class="space-y-2 text-[15px] leading-7 text-zinc-700">
+                  <ExperienceProjects projects={job.projects} />
+                  {job.details && job.details.length > 0 && (
+                    <ul class="space-y-2 text-[15px] leading-7 text-zinc-700">
                     {job.details.map((detail) => (
                       <li class="relative pl-5 before:absolute before:left-0 before:top-[0.72em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-emerald-600">
                         {detail}
                       </li>
                     ))}
-                  </ul>
+                    </ul>
+                  )}
                 </section>
               ))
             }

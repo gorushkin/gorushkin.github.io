@@ -1,5 +1,6 @@
 ---
 import ContactLink from "../ContactLink.astro";
+import ExperienceProjects from "../ExperienceProjects.astro";
 import { info, resumeSections } from "../resumeData";
 
 const initials = info.titleName
@@ -79,11 +80,14 @@ const initials = info.titleName
                 {job.position} | {job.period}
               </h4>
               <p class="mt-3 text-sm leading-6">{job.summary}</p>
-              <ul class="mt-3 list-disc space-y-2 pl-6 text-sm leading-5 marker:text-slate-300">
+              <ExperienceProjects projects={job.projects} />
+              {job.details && job.details.length > 0 && (
+                <ul class="mt-3 list-disc space-y-2 pl-6 text-sm leading-5 marker:text-slate-300">
                 {job.details.slice(0, 5).map((detail) => (
                   <li>{detail}</li>
                 ))}
-              </ul>
+                </ul>
+              )}
             </article>
           ))
         }

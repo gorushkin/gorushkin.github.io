@@ -1,0 +1,30 @@
+---
+import type { ResumeInfo } from "./resumeData";
+
+type Project = NonNullable<ResumeInfo["experience"][number]["projects"]>[number];
+
+interface Props {
+  projects?: Project[];
+}
+
+const { projects = [] } = Astro.props;
+---
+
+{projects.length > 0 && (
+  <div class="mt-3 space-y-3 print:mt-2 print:space-y-2">
+    {projects.map((project) => (
+      <section class="break-inside-avoid">
+        <h4 class="text-sm font-semibold leading-6 text-zinc-900 print:leading-snug">
+          {project.name}
+        </h4>
+        {project.role && <p class="text-sm font-medium leading-6 text-zinc-600 print:leading-snug">{project.role}</p>}
+        {project.summary && <p class="text-sm leading-6 text-zinc-700 print:leading-snug">{project.summary}</p>}
+        {project.details.length > 0 && (
+          <ul class="mt-1 list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-700 print:space-y-0 print:leading-snug">
+            {project.details.map((detail) => <li>{detail}</li>)}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+)}

@@ -39,7 +39,13 @@ export interface ResumeInfo {
     position: string;
     period: string;
     summary: string;
-    details: string[];
+    details?: string[];
+    projects?: Array<{
+      name: string;
+      summary?: string;
+      role?: string;
+      details: string[];
+    }>;
   }>;
 }
 

@@ -1,5 +1,6 @@
 ---
 import ContactLink from "../ContactLink.astro";
+import ExperienceProjects from "../ExperienceProjects.astro";
 import { getSplitAboutSections, info, resumeSections } from "../resumeData";
 
 const { about, focus } = getSplitAboutSections(4);
@@ -76,18 +77,21 @@ const { about, focus } = getSplitAboutSections(4);
             <section>
               <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                 <p class="text-lg font-bold">
-                  {job.position} | {job.company}
+                  {job.company} | {job.position}
                 </p>
                 <p class="text-sm text-gray-600">{job.period}</p>
               </div>
               <p class="mt-2 text-sm font-semibold leading-6 text-gray-700">
                 {job.summary}
               </p>
-              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-gray-700">
+              <ExperienceProjects projects={job.projects} />
+              {job.details && job.details.length > 0 && (
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-gray-700">
                 {job.details.map((detail) => (
                   <li>{detail}</li>
                 ))}
-              </ul>
+                </ul>
+              )}
             </section>
           ))
         }

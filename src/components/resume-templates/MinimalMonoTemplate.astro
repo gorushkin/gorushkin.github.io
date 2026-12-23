@@ -1,5 +1,6 @@
 ---
 import ContactLink from "../ContactLink.astro";
+import ExperienceProjects from "../ExperienceProjects.astro";
 import {
   getSplitAboutSections,
   info,
@@ -166,11 +167,14 @@ const iconLinks = [
 
                 <div class="mt-2 text-pretty font-mono text-sm leading-6 text-zinc-700 print:mt-1 print:text-[12px] print:leading-snug">
                   <p>{job.summary}</p>
-                  <ul class="mt-1 list-inside list-disc space-y-1 print:space-y-0">
+                  <ExperienceProjects projects={job.projects} />
+                  {job.details && job.details.length > 0 && (
+                    <ul class="mt-1 list-inside list-disc space-y-1 print:space-y-0">
                     {job.details.slice(0, 5).map((detail) => (
                       <li>{detail}</li>
                     ))}
-                  </ul>
+                    </ul>
+                  )}
                 </div>
               </article>
             ))

@@ -1,5 +1,6 @@
 ---
 import ContactLink from "../ContactLink.astro";
+import ExperienceProjects from "../ExperienceProjects.astro";
 import { getSplitAboutSections, info, resumeSections } from "../resumeData";
 
 const { about, focus } = getSplitAboutSections(3);
@@ -133,10 +134,10 @@ const { about, focus } = getSplitAboutSections(3);
               <section class="break-inside-avoid">
                 <header class="grid gap-x-2 sm:grid-cols-[max-content_1fr]">
                   <h3 class="text-base font-black leading-snug print:text-[10pt]">
-                    {job.position}
+                    {job.company}
                   </h3>
                   <span class="text-sm font-light leading-snug sm:col-start-1 print:text-[9pt]">
-                    {job.company}
+                    {job.position}
                   </span>
                   <span class="text-sm font-light leading-snug text-zinc-700 sm:col-start-2 sm:row-start-1 sm:justify-self-end print:text-[9pt]">
                     {job.period}
@@ -146,11 +147,14 @@ const { about, focus } = getSplitAboutSections(3);
                 <p class="mt-2 text-sm font-semibold leading-6 text-zinc-800 print:mt-1 print:text-[10pt] print:leading-snug">
                   {job.summary}
                 </p>
-                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-800 print:mt-1 print:space-y-0.5 print:pl-4 print:text-[10pt] print:leading-snug">
+                <ExperienceProjects projects={job.projects} />
+                {job.details && job.details.length > 0 && (
+                  <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-800 print:mt-1 print:space-y-0.5 print:pl-4 print:text-[10pt] print:leading-snug">
                   {job.details.map((detail) => (
                     <li class="pl-1">{detail}</li>
                   ))}
-                </ul>
+                  </ul>
+                )}
               </section>
             ))
           }
