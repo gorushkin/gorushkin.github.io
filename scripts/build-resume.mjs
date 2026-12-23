@@ -3,9 +3,6 @@ import {
   existsSync,
   readFileSync,
   writeFileSync,
-  rmSync,
-  readdirSync,
-  statSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,12 +32,11 @@ if (!styleIds.includes(styleId)) {
   process.exit(1);
 }
 
-const build = spawnSync("pnpm", ["build"], {
+const build = spawnSync("pnpm", ["astro", "build"], {
   cwd: rootDir,
   env: {
     ...process.env,
     RESUME_STYLE: styleId,
-    SINGLE_RESUME_BUILD: "true",
   },
   stdio: "inherit",
 });
@@ -65,21 +61,14 @@ const html = readFileSync(targetHtml, "utf8")
 
 writeFileSync(targetHtml, html);
 
-for (const entry of readdirSync(distDir)) {
-  const entryPath = join(distDir, entry);
-  if (
-    entry === "index.html" ||
-    entry === "_astro" ||
-    entry.startsWith("favicon.")
-  ) {
-    continue;
-  }
+console.log(`Built resume style "${styleId}" to dist/index.html with all template pages`);
 
-  if (statSync(entryPath).isDirectory()) {
-    rmSync(entryPath, { recursive: true, force: true });
-  } else if (entry.endsWith(".html")) {
-    rmSync(entryPath, { force: true });
-  }
+const pdf = spawnSync("node", ["scripts/generate-pdfs.mjs"], {
+  cwd: rootDir,
+  env: { ...process.env, RESUME_STYLE: styleId },
+  stdio: "inherit",
+});
+
+if (pdf.status !== 0) {
+  process.exit(pdf.status ?? 1);
 }
-
-console.log(`Built resume style "${styleId}" to dist/index.html`);

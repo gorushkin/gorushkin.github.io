@@ -5,16 +5,7 @@ import { documentTitle } from "../../components/resumeData";
 import { resumeStyles } from "../../data/resumeStyles";
 
 export function getStaticPaths() {
-  if (import.meta.env.SINGLE_RESUME_BUILD === "true") {
-    return [];
-  }
-
-  const targetStyle = import.meta.env.RESUME_STYLE;
-  const styles = targetStyle
-    ? resumeStyles.filter((style) => style.id === targetStyle)
-    : resumeStyles;
-
-  return styles.map((style) => ({
+  return resumeStyles.map((style) => ({
     params: { style: style.id },
     props: { style },
   }));
@@ -26,23 +17,16 @@ const { style } = Astro.props;
 <Layout title={documentTitle}>
   <div class="print:contents">
     <div class="fixed right-4 top-4 z-10 print:hidden">
-      <button
+      <a
         class="inline-flex items-center bg-zinc-950 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800"
-        type="button"
-        data-download-resume
+        href="./resume.pdf"
+        download={`${documentTitle}.pdf`}
       >
         Скачать PDF
-      </button>
+      </a>
     </div>
 
     <ResumeDocument style={style} />
   </div>
 
-  <script>
-    document
-      .querySelector("[data-download-resume]")
-      ?.addEventListener("click", () => {
-        window.print();
-      });
-  </script>
 </Layout>

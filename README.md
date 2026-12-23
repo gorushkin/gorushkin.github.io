@@ -58,7 +58,7 @@ pnpm build
 pnpm build:resume -- engen
 ```
 
-Собирает один выбранный шаблон как корневой `dist/index.html` плюс ассеты. Доступные id:
+Собирает выбранный шаблон как корневой `dist/index.html`, все страницы `/resume/<style>/` и PDF для каждой страницы. Доступные id:
 
 ```txt
 classic
@@ -66,6 +66,8 @@ compact
 editorial
 default
 engen
+minimal-mono
+minimal-sheet
 ```
 
 ## Маршруты
@@ -76,17 +78,17 @@ engen
 /resume/engen/     конкретный шаблон
 ```
 
-Кнопка `Скачать PDF` вызывает печать страницы. При печати кнопка скрывается через `print:hidden`.
+Кнопка `Скачать PDF` на каждом шаблоне скачивает его `resume.pdf` из соответствующего каталога под именем из `titleName` и `title` в `src/data/info.md` (например, `Artyom Gorushkin — Senior Frontend Engineer.pdf`). Во время сборки скрипт `scripts/generate-pdfs.mjs` открывает собранные страницы в Chrome и сохраняет PDF рядом с ними в `dist/`. Для локальной сборки нужен Google Chrome или Chromium; путь к браузеру можно передать через `CHROME_BIN`. Скачивание можно проверить через `pnpm build` и `pnpm preview` (режим `pnpm dev` не создает PDF).
 
 ## Деплой
 
-При push в `master` GitHub Actions собирает один шаблон командой:
+При push в `master` GitHub Actions собирает выбранный шаблон на главной странице и все варианты по отдельным маршрутам командой:
 
 ```sh
 pnpm build:resume -- default
 ```
 
-Результат из `dist/` публикуется в ветку `deploy`. Шаблон по умолчанию задается в `.github/workflows/deploy-resume.yml` через `RESUME_STYLE`, ветка публикации — через `DEPLOY_BRANCH`.
+Результат из `dist/`, включая PDF каждого шаблона, публикуется в ветку `deploy`. Шаблон главной страницы задается в `.github/workflows/deploy-resume.yml` через `RESUME_STYLE`, ветка публикации — через `DEPLOY_BRANCH`.
 
 Workflow также можно запустить вручную из GitHub Actions и выбрать другой шаблон.
 
