@@ -17,6 +17,8 @@ on:
           - editorial
           - default
           - engen
+          - minimal-mono
+          - minimal-sheet
 
 permissions:
   contents: write
@@ -50,7 +52,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build selected resume template
+      - name: Build selected homepage and all resume templates
         run: pnpm build:resume -- "${{ github.event.inputs.style || env.RESUME_STYLE }}"
 
       - name: Preserve custom domain

@@ -24,13 +24,13 @@ const accentClasses = {
   {selectedStyle ? (
     <div class="print:contents">
       <div class="fixed right-4 top-4 z-10 print:hidden">
-        <button
+        <a
           class="inline-flex items-center bg-zinc-950 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800"
-          type="button"
-          data-download-resume
+          href="./resume.pdf"
+          download={`${documentTitle}.pdf`}
         >
           Скачать PDF
-        </button>
+        </a>
       </div>
 
       <ResumeDocument style={selectedStyle} />
@@ -90,9 +90,4 @@ const accentClasses = {
     </main>
   )}
 
-  <script>
-    document.querySelector("[data-download-resume]")?.addEventListener("click", () => {
-      window.print();
-    });
-  </script>
 </Layout>
